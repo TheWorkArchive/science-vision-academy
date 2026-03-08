@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Science Vision Academy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ===== RESULTS PAGE SPECIFIC STYLES ===== */
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #0a2463 0%, #1a3a8c 100%);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .orange-accent {
+            width: 80px;
+            height: 4px;
+            background: #ff6b35;
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+        
+        /* Stats Section */
+        .stats-highlight {
+            padding: 3rem 5%;
+            background: white;
+            border-bottom: 1px solid #eef2f6;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .stat-box {
+            padding: 1.5rem;
+        }
+        
+        .stat-box .number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #ff6b35;
+            line-height: 1;
+        }
+        
+        .stat-box .label {
+            color: #0a2463;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+        }
+        
+        .stat-box .sub-label {
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+        
+        /* Year Tabs */
+        .results-section {
+            padding: 4rem 5%;
+            background: #f7f9fc;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #0a2463;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .section-title span {
+            color: #ff6b35;
+            border-bottom: 3px solid #ff6b35;
+            padding-bottom: 5px;
+        }
+        
+        .year-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .year-btn {
+            background: white;
+            border: 2px solid #eef2f6;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #4a5568;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .year-btn:hover,
+        .year-btn.active {
+            background: #ff6b35;
+            border-color: #ff6b35;
+            color: white;
+        }
+        
+        /* Toppers Grid */
+        .toppers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .topper-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .topper-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(10,36,99,0.15);
+        }
+        
+        .rank-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ff6b35;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(255,107,53,0.3);
+        }
+        
+        .topper-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #0a2463, #1a3a8c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .topper-image i {
+            font-size: 5rem;
+            color: white;
+            opacity: 0.9;
+        }
+        
+        .topper-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .topper-info h3 {
+            font-size: 1.5rem;
+            color: #0a2463;
+            margin-bottom: 0.5rem;
+        }
+        
+        .topper-marks {
+            color: #ff6b35;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .topper-course {
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+        
+        .topper-percentage {
+            display: inline-block;
+            background: #eef2f6;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #0a2463;
+        }
+        
+        /* Board Results Table */
+        .board-results {
+            margin-top: 4rem;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .board-results h3 {
+            color: #0a2463;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .results-table th {
+            background: #0a2463;
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+        }
+        
+        .results-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eef2f6;
+            text-align: center;
+        }
+        
+        .results-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .results-table tr:hover td {
+            background: #f7f9fc;
+        }
+        
+        .pass-percent {
+            font-weight: 700;
+            color: #ff6b35;
+        }
+        
+        /* Competitive Exam Results */
+        .competitive-section {
+            margin-top: 4rem;
+        }
+        
+        .competitive-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .exam-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f6;
+        }
+        
+        .exam-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #ff6b35;
+            padding-bottom: 1rem;
+        }
+        
+        .exam-header i {
+            font-size: 2rem;
+            color: #ff6b35;
+        }
+        
+        .exam-header h4 {
+            font-size: 1.3rem;
+            color: #0a2463;
+        }
+        
+        .student-list {
+            list-style: none;
+        }
+        
+        .student-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed #eef2f6;
+        }
+        
+        .student-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .student-name {
+            font-weight: 500;
+            color: #2d3748;
+        }
+        
+        .student-rank {
+            color: #ff6b35;
+            font-weight: 700;
+        }
+        
+        .view-all {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .view-all-btn {
+            background: transparent;
+            border: 2px solid #ff6b35;
+            color: #ff6b35;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .view-all-btn:hover {
+            background: #ff6b35;
+            color: white;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 4rem 5%;
+            background: white;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+        
+        .testimonial-card {
+            background: #f7f9fc;
+            padding: 2rem;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .testimonial-card i.fa-quote-left {
+            color: #ff6b35;
+            font-size: 2rem;
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-text {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-icon {
+            width: 50px;
+            height: 50px;
+            background: #0a2463;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .author-info h5 {
+            color: #0a2463;
+            margin-bottom: 0.2rem;
+        }
+        
+        .author-info p {
+            color: #ff6b35;
+            font-size: 0.9rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0a2463 0%, #1a3a8c 100%);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section h2 span {
+            color: #ff6b35;
+        }
+        
+        .cta-section .btn {
+            background: #ff6b35;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 2rem;
+            transition: all 0.3s;
+        }
+        
+        .cta-section .btn:hover {
+            background: white;
+            color: #0a2463;
+            transform: translateY(-3px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .stats-grid,
+            .toppers-grid,
+            .testimonials-grid,
+            .competitive-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .results-table {
+                font-size: 0.9rem;
+            }
+            
+            .results-table th,
+            .results-table td {
+                padding: 0.8rem 0.5rem;
+            }
+        }
+        /* ===== MOBILE RESPONSIVE FIXES ===== */
+@media screen and (max-width: 480px) {
+    /* General Layout */
+    body {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        left: 0;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .top-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+    
+    /* Navigation Menu */
+    .nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0.5rem;
+    }
+    
+    .nav-menu li {
+        margin: 0.2rem;
+    }
+    
+    .nav-menu a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Cards & Grids */
+    .stats-grid,
+    .summary-cards,
+    .info-cards,
+    .dashboard-grid,
+    .notice-grid,
+    .materials-grid,
+    .payment-options,
+    .quick-actions {
+        grid-template-columns: 1fr !important;
+        gap: 0.8rem;
+    }
+    
+    /* Tables */
+    .attendance-table,
+    .marks-table,
+    .students-table,
+    .fee-table,
+    .test-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .attendance-table th,
+    .attendance-table td,
+    .marks-table th,
+    .marks-table td,
+    .students-table th,
+    .students-table td,
+    .fee-table th,
+    .fee-table td,
+    .test-table th,
+    .test-table td {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Forms */
+    .filter-section,
+    .doubt-form,
+    .payment-form,
+    .ask-doubt-section {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    .filter-group,
+    .form-group {
+        width: 100%;
+    }
+    
+    .filter-group select,
+    .filter-group input,
+    .form-group select,
+    .form-group input,
+    .form-group textarea,
+    .search-box input,
+    .date-picker {
+        width: 100%;
+        padding: 0.6rem;
+    }
+    
+    /* Buttons */
+    .action-buttons,
+    .reply-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .save-btn,
+    .reset-btn,
+    .preview-btn,
+    .send-btn,
+    .cancel-btn,
+    .download-btn,
+    .export-btn,
+    .pay-btn,
+    .ask-btn,
+    .login-btn-submit {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Calendar */
+    .calendar-grid {
+        gap: 2px;
+    }
+    
+    .calendar-day {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    .weekday {
+        padding: 0.3rem;
+        font-size: 0.7rem;
+    }
+    
+    /* Doubt Cards */
+    .doubt-card,
+    .notice-card,
+    .class-card,
+    .course-card,
+    .faculty-card,
+    .topper-card {
+        padding: 1rem;
+    }
+    
+    .doubt-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .student-badge {
+        width: 100%;
+    }
+    
+    .doubt-meta {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    /* Timetable */
+    .timetable-grid {
+        grid-template-columns: 60px repeat(6, 1fr);
+        font-size: 0.7rem;
+    }
+    
+    .time-slot,
+    .grid-header,
+    .class-cell {
+        padding: 0.3rem;
+    }
+    
+    .class-cell .subject-name {
+        font-size: 0.7rem;
+    }
+    
+    .class-cell .class-name,
+    .class-cell .room-no {
+        font-size: 0.6rem;
+    }
+    
+    /* Faculty Info */
+    .faculty-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .faculty-avatar {
+        margin: 0 auto;
+    }
+    
+    .week-info {
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    /* Student Info */
+    .student-info-cell {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .action-btns {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+    
+    /* Progress Bars */
+    .subject-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .subject-label {
+        width: 100%;
+    }
+    
+    .progress-bar {
+        width: 100%;
+    }
+    
+    /* Pagination */
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .page-btn {
+        width: 35px;
+        height: 35px;
+    }
+    
+    /* Notice Board */
+    .notice-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .notice-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    /* Fee Payment */
+    .payment-card {
+        padding: 1rem;
+    }
+    
+    .payment-card i {
+        font-size: 2rem;
+    }
+    
+    /* Test Reports */
+    .filter-tabs {
+        flex-direction: column;
+    }
+    
+    .filter-tab {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Marks Input */
+    .marks-input {
+        width: 60px;
+    }
+    
+    /* Login Page */
+    .login-card {
+        padding: 1rem;
+    }
+    
+    .login-tabs {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        width: 100%;
+    }
+    
+    .demo-credentials {
+        padding: 1rem;
+    }
+    
+    /* Icons and Text */
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.2rem;
+    }
+    
+    p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Extra small devices */
+@media screen and (max-width: 360px) {
+    .nav-menu a {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+    }
+    
+    .stat-card {
+        padding: 0.8rem;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .stat-icon i {
+        font-size: 1.2rem;
+    }
+    
+    .stat-details h3 {
+        font-size: 1.2rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../assets/logo.jpg" alt="Science Vision Academy Logo">
+                <span class="academy-name">Science Vision Academy</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="faculty.html">Faculty</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="results.html" class="active">Results</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="student-login.html" class="login-btn">Student Login</a></li>
+            </ul>
+            
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <h1>Our Results</h1>
+            <div class="orange-accent"></div>
+            <p>Celebrating the success of our students</p>
+        </section>
+
+        <!-- Stats Highlight -->
+        <section class="stats-highlight">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="number">100%</div>
+                    <div class="label">Board Pass Percentage</div>
+                    <div class="sub-label">Last 3 Years</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">50+</div>
+                    <div class="label">Above 90%</div>
+                    <div class="sub-label">Students in Board Exams</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">25+</div>
+                    <div class="label">NEET/JEE Selections</div>
+                    <div class="sub-label">In Medical/Engineering</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">3</div>
+                    <div class="label">State Rankers</div>
+                    <div class="sub-label">In Last 2 Years</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section with Year Tabs -->
+        <section class="results-section">
+            <h2 class="section-title">Our <span>Toppers</span></h2>
+            
+            <div class="year-tabs">
+                <button class="year-btn active" onclick="showYear('2025')">2025</button>
+                <button class="year-btn" onclick="showYear('2024')">2024</button>
+                <button class="year-btn" onclick="showYear('2023')">2023</button>
+            </div>
+
+            <!-- 2025 Toppers -->
+            <div id="year2025" class="toppers-grid" style="display: grid;">
+                <!-- Topper 1 -->
+                <div class="topper-card">
+                    <div class="rank-badge">1</div>
+                    <div class="topper-image">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="topper-info">
+                        <h3>Rahul Sharma</h3>
+                        <div class="topper-marks">95.8%</div>
+                        <div class="topper-course">12th Science (PCM)</div>
+                        <span class="topper-percentage">School Topper</span>
+                    </div>
+                </div>
+                
+                <!-- Topper 2 -->
+                <div class="topper-card">
+                    <div class="rank-badge">2</div>
+                    <div class="topper-image">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="topper-info">
+                        <h3>Priya Patel</h3>
+                        <div class="topper-marks">94.2%</div>
+                        <div class="topper-course">12th Science (PCB)</div>
+                        <span class="topper-percentage">Biology Topper</span>
+                    </div>
+                </div>
+                
+                <!-- Topper 3 -->
+                <div class="topper-card">
+                    <div class="rank-badge">3</div>
+                    <div class="topper-image">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="topper-info">
+                        <h3>Amit Verma</h3>
+                        <div class="topper-marks">93.5%</div>
+                        <div class="topper-course">12th Science (PCM)</div>
+                        <span class="topper-percentage">Mathematics Topper</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2024 Toppers (Hidden by default) -->
+            <div id="year2024" class="toppers-grid" style="display: none;">
+                <!-- Topper 1 -->
+                <div class="topper-card">
+                    <div class="rank-badge">1</div>
+                    <div class="topper-image">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="topper-info">
+                        <h3>Neha Singh</h3>
+                        <div class="topper-marks">96.2%</div>
+                        <div class="topper-course">12th Science (PCB)</div>
+                        <span class="topper-percentage">District Rank 3</span>
+                    </div>
+                </div>
+                
+                <!-- Topper 2 -->
+                <div class="topper-card">
+                    <div class="rank-badge">2</div>
+                    <div class="topper-image">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="topper-info">
+                        <h3>Vikash Gupta</h3>
+                        <div class="topper-marks">94.8%</div>
+                        <div class="topper-course">12th Science (PCM)</div>
+                        <span class="topper-percentage">Physics Topper</span>
+                    </div>
+                </div>
+                
+                <!-- Topper 3 -->
+                <div class="topper-card">
+                    <div class="rank-badge">3</div>
+                    <div class="topper-image">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="topper-info">
+                        <h3>Anjali Tiwari</h3>
+                        <div class="topper-marks">93.9%</div>
+                        <div class="topper-course">12th Science (PCB)</div>
+                        <span class="topper-percentage">Chemistry Topper</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2023 Toppers (Hidden by default) -->
+            <div id="year2023" class="toppers-grid" style="display: none;">
+                <!-- Topper 1 -->
+                <div class="topper-card">
+                    <div class="rank-badge">1</div>
+                    <div class="topper-image">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="topper-info">
+                        <h3>Ravi Kumar</h3>
+                        <div class="topper-marks">94.5%</div>
+                        <div class="topper-course">12th Science (PCM)</div>
+                        <span class="topper-percentage">School Rank 2</span>
+                    </div>
+                </div>
+                
+                <!-- Topper 2 -->
+                <div class="topper-card">
+                    <div class="rank-badge">2</div>
+                    <div class="topper-image">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="topper-info">
+                        <h3>Pooja Yadav</h3>
+                        <div class="topper-marks">93.7%</div>
+                        <div class="topper-course">12th Science (PCB)</div>
+                        <span class="topper-percentage">Biology Topper</span>
+                    </div>
+                </div>
+                
+                <!-- Topper 3 -->
+                <div class="topper-card">
+                    <div class="rank-badge">3</div>
+                    <div class="topper-image">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="topper-info">
+                        <h3>Suresh Patel</h3>
+                        <div class="topper-marks">92.8%</div>
+                        <div class="topper-course">12th Science (PCM)</div>
+                        <span class="topper-percentage">Mathematics Topper</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Board Results Summary -->
+            <div class="board-results">
+                <h3>Board Exam Summary</h3>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>Total Students</th>
+                            <th>Pass Percentage</th>
+                            <th>90%+</th>
+                            <th>75%+</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2025</td>
+                            <td>48</td>
+                            <td class="pass-percent">100%</td>
+                            <td>18</td>
+                            <td>35</td>
+                        </tr>
+                        <tr>
+                            <td>2024</td>
+                            <td>42</td>
+                            <td class="pass-percent">100%</td>
+                            <td>15</td>
+                            <td>32</td>
+                        </tr>
+                        <tr>
+                            <td>2023</td>
+                            <td>38</td>
+                            <td class="pass-percent">100%</td>
+                            <td>12</td>
+                            <td>28</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Competitive Exam Results -->
+            <div class="competitive-section">
+                <h2 class="section-title">Competitive <span>Exam Success</span></h2>
+                
+                <div class="competitive-grid">
+                    <!-- NEET Results -->
+                    <div class="exam-card">
+                        <div class="exam-header">
+                            <i class="fas fa-heartbeat"></i>
+                            <h4>NEET Qualified</h4>
+                        </div>
+                        <ul class="student-list">
+                            <li>
+                                <span class="student-name">Priya Patel</span>
+                                <span class="student-rank">AIR 1524</span>
+                            </li>
+                            <li>
+                                <span class="student-name">Anjali Tiwari</span>
+                                <span class="student-rank">AIR 2341</span>
+                            </li>
+                            <li>
+                                <span class="student-name">Neha Singh</span>
+                                <span class="student-rank">AIR 3156</span>
+                            </li>
+                            <li>
+                                <span class="student-name">Rahul Sharma</span>
+                                <span class="student-rank">AIR 4521</span>
+                            </li>
+                            <li>
+                                <span class="student-name">Pooja Yadav</span>
+                                <span class="student-rank">AIR 5234</span>
+                            </li>
+                        </ul>
+                        <div class="view-all">
+                            <button class="view-all-btn">View All (12 Students)</button>
+                        </div>
+                    </div>
+
+                    <!-- JEE Results -->
+                    <div class="exam-card">
+                        <div class="exam-header">
+                            <i class="fas fa-calculator"></i>
+                            <h4>JEE Qualified</h4>
+                        </div>
+                        <ul class="student-list">
+                            <li>
+                                <span class="student-name">Amit Verma</span>
+                                <span class="student-rank">AIR 3241</span>
+                            </li>
+                            <li>
+                                <span class="student-name">Vikash Gupta</span>
+                                <span class="student-rank">AIR 4123</span>
+                            </li>
+                            <li>
+                                <span class="student-name">Ravi Kumar</span>
+                                <span class="student-rank">AIR 5342</span>
+                            </li>
+                            <li>
+                                <span class="student-name">Suresh Patel</span>
+                                <span class="student-rank">AIR 6231</span>
+                            </li>
+                            <li>
+                                <span class="student-name">Deepak Singh</span>
+                                <span class="student-rank">AIR 7345</span>
+                            </li>
+                        </ul>
+                        <div class="view-all">
+                            <button class="view-all-btn">View All (8 Students)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Testimonials -->
+        <section class="testimonials">
+            <h2 class="section-title">What Our <span>Students Say</span></h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p class="testimonial-text">"The faculty at Science Vision Academy really helped me understand complex concepts easily. Their regular tests and doubt sessions were key to my success."</p>
+                    <div class="testimonial-author">
+                        <div class="author-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h5>Rahul Sharma</h5>
+                            <p>95.8% - 12th Science</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p class="testimonial-text">"I joined for NEET preparation and got selected thanks to the personalized attention and regular mock tests. Grateful to all my teachers!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h5>Priya Patel</h5>
+                            <p>NEET AIR 1524</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p class="testimonial-text">"The small batch sizes ensure that every student gets individual attention. Teachers are always available for doubt clearing, even after class hours."</p>
+                    <div class="testimonial-author">
+                        <div class="author-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h5>Amit Verma</h5>
+                            <p>JEE AIR 3241</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Be Our Next <span>Success Story</span></h2>
+            <p style="margin-bottom: 1rem; font-size: 1.2rem;">Join Science Vision Academy today</p>
+            <a href="contact.html" class="btn">Enroll Now</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="../assets/logo.jpg" alt="Science Vision Academy" class="footer-logo">
+                <h4>Science Vision Academy</h4>
+                <p>Excellence in Science Education</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="faculty.html">Faculty</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="results.html">Results</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Backside Holy Cross School, Gandhinagar Ambikapur</p>
+                <p><i class="fas fa-phone"></i> 9669608490 | 9399248499</p>
+                <p><i class="fas fa-envelope"></i> sciencevisionacademy@gmail.com</p>
+                <div class="social-links">
+                    <a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Science Vision Academy. All rights reserved. | Offline Classes in Ambikapur</p>
+            <p class="contact-highlight">Admissions Open: Call 9669608490</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    
+    <!-- Year Tabs JavaScript -->
+    <script>
+        function showYear(year) {
+            // Hide all year grids
+            document.getElementById('year2025').style.display = 'none';
+            document.getElementById('year2024').style.display = 'none';
+            document.getElementById('year2023').style.display = 'none';
+            
+            // Show selected year
+            document.getElementById('year' + year).style.display = 'grid';
+            
+            // Update active tab
+            const tabs = document.querySelectorAll('.year-btn');
+            tabs.forEach(tab => {
+                if (tab.textContent === year) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
