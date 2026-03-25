@@ -101,10 +101,63 @@
             box-shadow: 0 20px 40px rgba(10,36,99,0.1);
         }
         
+        /* Directors Message Section */
+        .directors-message {
+            padding: 5rem 5%;
+            background: #f7f9fc;
+        }
+        
+        .directors-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .directors-card {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .directors-card i {
+            font-size: 3rem;
+            color: #ff6b35;
+            margin-bottom: 1.5rem;
+        }
+        
+        .directors-card h3 {
+            font-size: 2rem;
+            color: #0a2463;
+            margin-bottom: 0.5rem;
+        }
+        
+        .directors-card .director-names {
+            color: #ff6b35;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+        
+        .directors-message-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #4a5568;
+            max-width: 800px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+        
+        .directors-signature {
+            margin-top: 2rem;
+            font-weight: 600;
+            color: #0a2463;
+        }
+        
         /* Mission Vision Section */
         .mission-vision {
             padding: 4rem 5%;
-            background: #f7f9fc;
+            background: white;
         }
         
         .mv-container {
@@ -116,7 +169,7 @@
         }
         
         .mv-card {
-            background: white;
+            background: #f7f9fc;
             padding: 3rem;
             border-radius: 10px;
             text-align: center;
@@ -183,10 +236,10 @@
             opacity: 0.9;
         }
         
-        /* Why Choose Us - Already in homepage style but repeating for consistency */
+        /* Why Choose Us */
         .features-blue {
             padding: 4rem 5%;
-            background: white;
+            background: #f7f9fc;
             text-align: center;
         }
         
@@ -214,9 +267,10 @@
         
         .feature-item {
             padding: 2rem;
-            background: #f7f9fc;
+            background: white;
             border-radius: 10px;
             transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
         }
         
         .feature-item:hover {
@@ -307,340 +361,55 @@
             .story-content h2 {
                 font-size: 2rem;
             }
+            
+            .directors-message-text {
+                font-size: 1rem;
+            }
         }
-        /* ===== MOBILE RESPONSIVE FIXES ===== */
-@media screen and (max-width: 480px) {
-    /* General Layout */
-    body {
-        flex-direction: column;
-    }
-    
-    .sidebar {
-        width: 100%;
-        height: auto;
-        position: relative;
-        left: 0;
-    }
-    
-    .main-content {
-        margin-left: 0;
-        padding: 1rem;
-    }
-    
-    .top-bar {
-        flex-direction: column;
-        text-align: center;
-        gap: 0.5rem;
-        padding: 1rem;
-    }
-    
-    /* Navigation Menu */
-    .nav-menu {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        padding: 0.5rem;
-    }
-    
-    .nav-menu li {
-        margin: 0.2rem;
-    }
-    
-    .nav-menu a {
-        padding: 0.5rem 0.8rem;
-        font-size: 0.8rem;
-    }
-    
-    /* Cards & Grids */
-    .stats-grid,
-    .summary-cards,
-    .info-cards,
-    .dashboard-grid,
-    .notice-grid,
-    .materials-grid,
-    .payment-options,
-    .quick-actions {
-        grid-template-columns: 1fr !important;
-        gap: 0.8rem;
-    }
-    
-    /* Tables */
-    .attendance-table,
-    .marks-table,
-    .students-table,
-    .fee-table,
-    .test-table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-    
-    .attendance-table th,
-    .attendance-table td,
-    .marks-table th,
-    .marks-table td,
-    .students-table th,
-    .students-table td,
-    .fee-table th,
-    .fee-table td,
-    .test-table th,
-    .test-table td {
-        padding: 0.5rem;
-        font-size: 0.8rem;
-    }
-    
-    /* Forms */
-    .filter-section,
-    .doubt-form,
-    .payment-form,
-    .ask-doubt-section {
-        flex-direction: column;
-        padding: 1rem;
-    }
-    
-    .filter-group,
-    .form-group {
-        width: 100%;
-    }
-    
-    .filter-group select,
-    .filter-group input,
-    .form-group select,
-    .form-group input,
-    .form-group textarea,
-    .search-box input,
-    .date-picker {
-        width: 100%;
-        padding: 0.6rem;
-    }
-    
-    /* Buttons */
-    .action-buttons,
-    .reply-actions {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-    
-    .save-btn,
-    .reset-btn,
-    .preview-btn,
-    .send-btn,
-    .cancel-btn,
-    .download-btn,
-    .export-btn,
-    .pay-btn,
-    .ask-btn,
-    .login-btn-submit {
-        width: 100%;
-        text-align: center;
-    }
-    
-    /* Calendar */
-    .calendar-grid {
-        gap: 2px;
-    }
-    
-    .calendar-day {
-        padding: 0.3rem;
-        font-size: 0.7rem;
-    }
-    
-    .weekday {
-        padding: 0.3rem;
-        font-size: 0.7rem;
-    }
-    
-    /* Doubt Cards */
-    .doubt-card,
-    .notice-card,
-    .class-card,
-    .course-card,
-    .faculty-card,
-    .topper-card {
-        padding: 1rem;
-    }
-    
-    .doubt-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .student-badge {
-        width: 100%;
-    }
-    
-    .doubt-meta {
-        width: 100%;
-        justify-content: space-between;
-    }
-    
-    /* Timetable */
-    .timetable-grid {
-        grid-template-columns: 60px repeat(6, 1fr);
-        font-size: 0.7rem;
-    }
-    
-    .time-slot,
-    .grid-header,
-    .class-cell {
-        padding: 0.3rem;
-    }
-    
-    .class-cell .subject-name {
-        font-size: 0.7rem;
-    }
-    
-    .class-cell .class-name,
-    .class-cell .room-no {
-        font-size: 0.6rem;
-    }
-    
-    /* Faculty Info */
-    .faculty-card {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .faculty-avatar {
-        margin: 0 auto;
-    }
-    
-    .week-info {
-        width: 100%;
-        margin-left: 0;
-    }
-    
-    /* Student Info */
-    .student-info-cell {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .action-btns {
-        flex-direction: row;
-        justify-content: flex-start;
-    }
-    
-    /* Progress Bars */
-    .subject-row {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .subject-label {
-        width: 100%;
-    }
-    
-    .progress-bar {
-        width: 100%;
-    }
-    
-    /* Pagination */
-    .pagination {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-    
-    .page-btn {
-        width: 35px;
-        height: 35px;
-    }
-    
-    /* Notice Board */
-    .notice-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .notice-footer {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-    }
-    
-    /* Fee Payment */
-    .payment-card {
-        padding: 1rem;
-    }
-    
-    .payment-card i {
-        font-size: 2rem;
-    }
-    
-    /* Test Reports */
-    .filter-tabs {
-        flex-direction: column;
-    }
-    
-    .filter-tab {
-        width: 100%;
-        text-align: center;
-    }
-    
-    /* Marks Input */
-    .marks-input {
-        width: 60px;
-    }
-    
-    /* Login Page */
-    .login-card {
-        padding: 1rem;
-    }
-    
-    .login-tabs {
-        flex-direction: column;
-    }
-    
-    .tab-btn {
-        width: 100%;
-    }
-    
-    .demo-credentials {
-        padding: 1rem;
-    }
-    
-    /* Icons and Text */
-    h1 {
-        font-size: 1.8rem;
-    }
-    
-    h2 {
-        font-size: 1.5rem;
-    }
-    
-    h3 {
-        font-size: 1.2rem;
-    }
-    
-    p {
-        font-size: 0.9rem;
-    }
-}
-
-/* Extra small devices */
-@media screen and (max-width: 360px) {
-    .nav-menu a {
-        padding: 0.4rem 0.6rem;
-        font-size: 0.7rem;
-    }
-    
-    .stat-card {
-        padding: 0.8rem;
-    }
-    
-    .stat-icon {
-        width: 40px;
-        height: 40px;
-    }
-    
-    .stat-icon i {
-        font-size: 1.2rem;
-    }
-    
-    .stat-details h3 {
-        font-size: 1.2rem;
-    }
-}
+        
+        /* Mobile Responsive Fixes */
+        @media screen and (max-width: 480px) {
+            .nav-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 0.5rem;
+            }
+            
+            .nav-menu li {
+                margin: 0.2rem;
+            }
+            
+            .nav-menu a {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .directors-card {
+                padding: 1.5rem;
+            }
+            
+            .mv-card {
+                padding: 1.5rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .stat-item {
+                padding: 1rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -676,15 +445,15 @@
         <section class="page-header">
             <h1>About Science Vision Academy</h1>
             <div class="orange-accent"></div>
-            <p>Your Trusted Partner in Science Education Since 2020</p>
+            <p>Your Trusted Partner in Education Since 2020</p>
         </section>
 
-        <!-- Our Story -->
+        <!-- Our Story - UPDATED -->
         <section class="about-story">
             <div class="story-container">
                 <div class="story-content">
                     <h2>Our Story</h2>
-                    <p>Science Vision Academy was founded in 2020 with a simple mission: to provide quality science education to students in Ambikapur. What started as a small coaching center has now grown into one of the most trusted names for 11th, 12th, and competitive exam preparation in the region.</p>
+                    <p>Science Vision Academy was founded in 2020 with a simple mission: to provide quality education to students in Ambikapur. What started as a small coaching center has now grown into one of the most trusted names for students from <strong>Class 6 to 12 and competitive exam preparation</strong> in the region.</p>
                     
                     <div class="story-highlight">
                         <p><i class="fas fa-quote-left" style="color: #ff6b35; margin-right: 10px;"></i> 
@@ -692,11 +461,29 @@
                         </p>
                     </div>
                     
-                    <p>Located conveniently behind Holy Cross School in Gandhinagar, we offer a focused learning environment with experienced faculty, regular testing, and personalized attention. Our small batch sizes ensure that no student is left behind.</p>
+                    <p>Located conveniently at the Back Gate of Holy Cross College in Gandhinagar, we offer a focused learning environment with experienced faculty, regular testing, and personalized attention. Our small batch sizes ensure that no student is left behind.</p>
                 </div>
                 <div class="story-image">
                     <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Science Vision Academy Building">
                     <!-- Replace with actual academy photo when available -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Directors Message - NEW SECTION -->
+        <section class="directors-message">
+            <div class="directors-container">
+                <div class="directors-card">
+                    <i class="fas fa-chalkboard-user"></i>
+                    <h3>Message from Directors</h3>
+                    <div class="director-names">Mr. Ravindra Kumar Sahu & Mr. Bhupesh Kumar Sahu</div>
+                    <div class="directors-message-text">
+                        <p>"At Science Vision Academy, our mission is to empower every student to achieve their fullest potential. We believe in nurturing curiosity, building strong foundations, and guiding learners toward excellence with dedication and care. Your success is our commitment, and together, we aim to create a bright and inspiring future."</p>
+                    </div>
+                    <div class="directors-signature">
+                        <i class="fas fa-signature"></i> With warm regards,<br>
+                        The SVA Family
+                    </div>
                 </div>
             </div>
         </section>
@@ -707,12 +494,12 @@
                 <div class="mv-card">
                     <i class="fas fa-bullseye"></i>
                     <h3>Our Mission</h3>
-                    <p>To provide accessible, high-quality science education that prepares students not just for exams, but for lifelong learning and success in their chosen careers. We aim to build strong foundations in scientific concepts while developing critical thinking skills.</p>
+                    <p>To provide accessible, high-quality education for students from Class 6 to 12 and competitive exams, preparing them not just for examinations but for lifelong learning and success in their chosen careers. We aim to build strong foundations while developing critical thinking skills.</p>
                 </div>
                 <div class="mv-card">
                     <i class="fas fa-eye"></i>
                     <h3>Our Vision</h3>
-                    <p>To become the most preferred coaching institute in Ambikapur and surrounding regions, known for academic excellence, ethical practices, and holistic student development. We envision creating future doctors, engineers, and scientists who contribute to society.</p>
+                    <p>To become the most preferred coaching institute in Ambikapur and surrounding regions, known for academic excellence, ethical practices, and holistic student development. We envision creating future leaders who contribute meaningfully to society.</p>
                 </div>
             </div>
         </section>
@@ -733,7 +520,7 @@
                 <div class="stat-item">
                     <i class="fas fa-trophy"></i>
                     <div class="stat-number">50+</div>
-                    <div class="stat-label">Selection in Exams</div>
+                    <div class="stat-label">Competitive Exam Selections</div>
                 </div>
                 <div class="stat-item">
                     <i class="fas fa-calendar-alt"></i>
@@ -750,7 +537,7 @@
                 <div class="feature-item">
                     <i class="fas fa-map-marker-alt"></i>
                     <h4>Prime Location</h4>
-                    <p>Backside Holy Cross School, Gandhinagar - easily accessible</p>
+                    <p>Back Gate of Holy Cross College, Banaras Road, Gandhinagar - easily accessible</p>
                 </div>
                 <div class="feature-item">
                     <i class="fas fa-users"></i>
@@ -760,7 +547,7 @@
                 <div class="feature-item">
                     <i class="fas fa-clock"></i>
                     <h4>Flexible Timings</h4>
-                    <p>Morning and evening batches for student convenience</p>
+                    <p>Morning (7-10 AM) and evening (3-8:30 PM) batches</p>
                 </div>
                 <div class="feature-item">
                     <i class="fas fa-book-open"></i>
@@ -775,11 +562,12 @@
             <h2>Ready to Start Your <span>Success Journey?</span></h2>
             <p style="margin-bottom: 1rem; font-size: 1.2rem;">Visit us or call today</p>
             <p style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">9669608490 | 9399248499</p>
+            <p style="font-size: 1rem; margin-bottom: 1rem;">Faculty: 91654 25161</p>
             <a href="contact.html" class="btn">Contact Us Now</a>
         </section>
     </main>
 
-    <!-- Footer - Same as Homepage -->
+    <!-- FOOTER - UPDATED -->
     <footer>
         <div class="footer-content">
             <div class="footer-section">
@@ -801,19 +589,20 @@
             
             <div class="footer-section">
                 <h4>Contact Info</h4>
-                <p><i class="fas fa-map-marker-alt"></i> Backside Holy Cross School, Gandhinagar Ambikapur</p>
+                <p><i class="fas fa-map-marker-alt"></i> Back Gate of Holy Cross College, Banaras Road, Gandhinagar, Ambikapur</p>
                 <p><i class="fas fa-phone"></i> 9669608490 | 9399248499</p>
+                <p><i class="fas fa-phone"></i> Faculty: 91654 25161</p>
                 <p><i class="fas fa-envelope"></i> sciencevisionacademy@gmail.com</p>
                 <div class="social-links">
                     <a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank"><i class="fab fa-youtube"></i></a>
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="facebook-link" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="instagram-link" target="_blank"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
         </div>
         
         <div class="footer-bottom">
-            <p>&copy; 2026 Science Vision Academy. All rights reserved. | Offline Classes in Ambikapur</p>
+            <p>&copy; 2026 Science Vision Academy. All rights reserved. | Offline Classes in Ambikapur, and classes starting soon in Udaipur.</p>
             <p class="contact-highlight">Admissions Open: Call 9669608490</p>
         </div>
     </footer>

@@ -476,339 +476,25 @@
                 padding: 0.8rem 0.5rem;
             }
         }
-        /* ===== MOBILE RESPONSIVE FIXES ===== */
-@media screen and (max-width: 480px) {
-    /* General Layout */
-    body {
-        flex-direction: column;
-    }
-    
-    .sidebar {
-        width: 100%;
-        height: auto;
-        position: relative;
-        left: 0;
-    }
-    
-    .main-content {
-        margin-left: 0;
-        padding: 1rem;
-    }
-    
-    .top-bar {
-        flex-direction: column;
-        text-align: center;
-        gap: 0.5rem;
-        padding: 1rem;
-    }
-    
-    /* Navigation Menu */
-    .nav-menu {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        padding: 0.5rem;
-    }
-    
-    .nav-menu li {
-        margin: 0.2rem;
-    }
-    
-    .nav-menu a {
-        padding: 0.5rem 0.8rem;
-        font-size: 0.8rem;
-    }
-    
-    /* Cards & Grids */
-    .stats-grid,
-    .summary-cards,
-    .info-cards,
-    .dashboard-grid,
-    .notice-grid,
-    .materials-grid,
-    .payment-options,
-    .quick-actions {
-        grid-template-columns: 1fr !important;
-        gap: 0.8rem;
-    }
-    
-    /* Tables */
-    .attendance-table,
-    .marks-table,
-    .students-table,
-    .fee-table,
-    .test-table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-    
-    .attendance-table th,
-    .attendance-table td,
-    .marks-table th,
-    .marks-table td,
-    .students-table th,
-    .students-table td,
-    .fee-table th,
-    .fee-table td,
-    .test-table th,
-    .test-table td {
-        padding: 0.5rem;
-        font-size: 0.8rem;
-    }
-    
-    /* Forms */
-    .filter-section,
-    .doubt-form,
-    .payment-form,
-    .ask-doubt-section {
-        flex-direction: column;
-        padding: 1rem;
-    }
-    
-    .filter-group,
-    .form-group {
-        width: 100%;
-    }
-    
-    .filter-group select,
-    .filter-group input,
-    .form-group select,
-    .form-group input,
-    .form-group textarea,
-    .search-box input,
-    .date-picker {
-        width: 100%;
-        padding: 0.6rem;
-    }
-    
-    /* Buttons */
-    .action-buttons,
-    .reply-actions {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-    
-    .save-btn,
-    .reset-btn,
-    .preview-btn,
-    .send-btn,
-    .cancel-btn,
-    .download-btn,
-    .export-btn,
-    .pay-btn,
-    .ask-btn,
-    .login-btn-submit {
-        width: 100%;
-        text-align: center;
-    }
-    
-    /* Calendar */
-    .calendar-grid {
-        gap: 2px;
-    }
-    
-    .calendar-day {
-        padding: 0.3rem;
-        font-size: 0.7rem;
-    }
-    
-    .weekday {
-        padding: 0.3rem;
-        font-size: 0.7rem;
-    }
-    
-    /* Doubt Cards */
-    .doubt-card,
-    .notice-card,
-    .class-card,
-    .course-card,
-    .faculty-card,
-    .topper-card {
-        padding: 1rem;
-    }
-    
-    .doubt-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .student-badge {
-        width: 100%;
-    }
-    
-    .doubt-meta {
-        width: 100%;
-        justify-content: space-between;
-    }
-    
-    /* Timetable */
-    .timetable-grid {
-        grid-template-columns: 60px repeat(6, 1fr);
-        font-size: 0.7rem;
-    }
-    
-    .time-slot,
-    .grid-header,
-    .class-cell {
-        padding: 0.3rem;
-    }
-    
-    .class-cell .subject-name {
-        font-size: 0.7rem;
-    }
-    
-    .class-cell .class-name,
-    .class-cell .room-no {
-        font-size: 0.6rem;
-    }
-    
-    /* Faculty Info */
-    .faculty-card {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .faculty-avatar {
-        margin: 0 auto;
-    }
-    
-    .week-info {
-        width: 100%;
-        margin-left: 0;
-    }
-    
-    /* Student Info */
-    .student-info-cell {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .action-btns {
-        flex-direction: row;
-        justify-content: flex-start;
-    }
-    
-    /* Progress Bars */
-    .subject-row {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .subject-label {
-        width: 100%;
-    }
-    
-    .progress-bar {
-        width: 100%;
-    }
-    
-    /* Pagination */
-    .pagination {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-    
-    .page-btn {
-        width: 35px;
-        height: 35px;
-    }
-    
-    /* Notice Board */
-    .notice-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .notice-footer {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-    }
-    
-    /* Fee Payment */
-    .payment-card {
-        padding: 1rem;
-    }
-    
-    .payment-card i {
-        font-size: 2rem;
-    }
-    
-    /* Test Reports */
-    .filter-tabs {
-        flex-direction: column;
-    }
-    
-    .filter-tab {
-        width: 100%;
-        text-align: center;
-    }
-    
-    /* Marks Input */
-    .marks-input {
-        width: 60px;
-    }
-    
-    /* Login Page */
-    .login-card {
-        padding: 1rem;
-    }
-    
-    .login-tabs {
-        flex-direction: column;
-    }
-    
-    .tab-btn {
-        width: 100%;
-    }
-    
-    .demo-credentials {
-        padding: 1rem;
-    }
-    
-    /* Icons and Text */
-    h1 {
-        font-size: 1.8rem;
-    }
-    
-    h2 {
-        font-size: 1.5rem;
-    }
-    
-    h3 {
-        font-size: 1.2rem;
-    }
-    
-    p {
-        font-size: 0.9rem;
-    }
-}
-
-/* Extra small devices */
-@media screen and (max-width: 360px) {
-    .nav-menu a {
-        padding: 0.4rem 0.6rem;
-        font-size: 0.7rem;
-    }
-    
-    .stat-card {
-        padding: 0.8rem;
-    }
-    
-    .stat-icon {
-        width: 40px;
-        height: 40px;
-    }
-    
-    .stat-icon i {
-        font-size: 1.2rem;
-    }
-    
-    .stat-details h3 {
-        font-size: 1.2rem;
-    }
-}
+        
+        /* Mobile Responsive Fixes */
+        @media screen and (max-width: 480px) {
+            .nav-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 0.5rem;
+            }
+            
+            .nav-menu li {
+                margin: 0.2rem;
+            }
+            
+            .nav-menu a {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -847,7 +533,7 @@
             <p>Celebrating the success of our students</p>
         </section>
 
-        <!-- Stats Highlight -->
+        <!-- Stats Highlight - UPDATED (removed State Rankers) -->
         <section class="stats-highlight">
             <div class="stats-grid">
                 <div class="stat-box">
@@ -862,13 +548,13 @@
                 </div>
                 <div class="stat-box">
                     <div class="number">25+</div>
-                    <div class="label">NEET/JEE Selections</div>
-                    <div class="sub-label">In Medical/Engineering</div>
+                    <div class="label">Competitive Exam Selections</div>
+                    <div class="sub-label">In Various Fields</div>
                 </div>
                 <div class="stat-box">
-                    <div class="number">3</div>
-                    <div class="label">State Rankers</div>
-                    <div class="sub-label">In Last 2 Years</div>
+                    <div class="number">5+</div>
+                    <div class="label">Years of Excellence</div>
+                    <div class="sub-label">Consistent Results</div>
                 </div>
             </div>
         </section>
@@ -930,7 +616,6 @@
 
             <!-- 2024 Toppers (Hidden by default) -->
             <div id="year2024" class="toppers-grid" style="display: none;">
-                <!-- Topper 1 -->
                 <div class="topper-card">
                     <div class="rank-badge">1</div>
                     <div class="topper-image">
@@ -943,8 +628,6 @@
                         <span class="topper-percentage">District Rank 3</span>
                     </div>
                 </div>
-                
-                <!-- Topper 2 -->
                 <div class="topper-card">
                     <div class="rank-badge">2</div>
                     <div class="topper-image">
@@ -957,8 +640,6 @@
                         <span class="topper-percentage">Physics Topper</span>
                     </div>
                 </div>
-                
-                <!-- Topper 3 -->
                 <div class="topper-card">
                     <div class="rank-badge">3</div>
                     <div class="topper-image">
@@ -975,7 +656,6 @@
 
             <!-- 2023 Toppers (Hidden by default) -->
             <div id="year2023" class="toppers-grid" style="display: none;">
-                <!-- Topper 1 -->
                 <div class="topper-card">
                     <div class="rank-badge">1</div>
                     <div class="topper-image">
@@ -988,8 +668,6 @@
                         <span class="topper-percentage">School Rank 2</span>
                     </div>
                 </div>
-                
-                <!-- Topper 2 -->
                 <div class="topper-card">
                     <div class="rank-badge">2</div>
                     <div class="topper-image">
@@ -1002,8 +680,6 @@
                         <span class="topper-percentage">Biology Topper</span>
                     </div>
                 </div>
-                
-                <!-- Topper 3 -->
                 <div class="topper-card">
                     <div class="rank-badge">3</div>
                     <div class="topper-image">
@@ -1057,74 +733,74 @@
                 </table>
             </div>
 
-            <!-- Competitive Exam Results -->
+            <!-- Competitive Exam Results - UPDATED (removed NEET/JEE, added general) -->
             <div class="competitive-section">
                 <h2 class="section-title">Competitive <span>Exam Success</span></h2>
                 
                 <div class="competitive-grid">
-                    <!-- NEET Results -->
+                    <!-- CUET & Other University Exams -->
                     <div class="exam-card">
                         <div class="exam-header">
-                            <i class="fas fa-heartbeat"></i>
-                            <h4>NEET Qualified</h4>
+                            <i class="fas fa-university"></i>
+                            <h4>CUET & University Exams</h4>
                         </div>
                         <ul class="student-list">
                             <li>
                                 <span class="student-name">Priya Patel</span>
-                                <span class="student-rank">AIR 1524</span>
+                                <span class="student-rank">CUET Rank 1524</span>
                             </li>
                             <li>
                                 <span class="student-name">Anjali Tiwari</span>
-                                <span class="student-rank">AIR 2341</span>
+                                <span class="student-rank">CUET Rank 2341</span>
                             </li>
                             <li>
                                 <span class="student-name">Neha Singh</span>
-                                <span class="student-rank">AIR 3156</span>
+                                <span class="student-rank">CUET Rank 3156</span>
                             </li>
                             <li>
                                 <span class="student-name">Rahul Sharma</span>
-                                <span class="student-rank">AIR 4521</span>
+                                <span class="student-rank">DU Entrance 4521</span>
                             </li>
                             <li>
                                 <span class="student-name">Pooja Yadav</span>
-                                <span class="student-rank">AIR 5234</span>
+                                <span class="student-rank">BHU Entrance 5234</span>
                             </li>
                         </ul>
                         <div class="view-all">
-                            <button class="view-all-btn">View All (12 Students)</button>
+                            <button class="view-all-btn">View All (15 Students)</button>
                         </div>
                     </div>
 
-                    <!-- JEE Results -->
+                    <!-- PAT/PET/PPT/PPHT & Professional Exams -->
                     <div class="exam-card">
                         <div class="exam-header">
-                            <i class="fas fa-calculator"></i>
-                            <h4>JEE Qualified</h4>
+                            <i class="fas fa-briefcase"></i>
+                            <h4>Professional & Technical Exams</h4>
                         </div>
                         <ul class="student-list">
                             <li>
                                 <span class="student-name">Amit Verma</span>
-                                <span class="student-rank">AIR 3241</span>
+                                <span class="student-rank">PET Rank 3241</span>
                             </li>
                             <li>
                                 <span class="student-name">Vikash Gupta</span>
-                                <span class="student-rank">AIR 4123</span>
+                                <span class="student-rank">PAT Rank 4123</span>
                             </li>
                             <li>
                                 <span class="student-name">Ravi Kumar</span>
-                                <span class="student-rank">AIR 5342</span>
+                                <span class="student-rank">PPT Rank 5342</span>
                             </li>
                             <li>
                                 <span class="student-name">Suresh Patel</span>
-                                <span class="student-rank">AIR 6231</span>
+                                <span class="student-rank">PPHT Rank 6231</span>
                             </li>
                             <li>
                                 <span class="student-name">Deepak Singh</span>
-                                <span class="student-rank">AIR 7345</span>
+                                <span class="student-rank">Pre-Nursing Rank 7345</span>
                             </li>
                         </ul>
                         <div class="view-all">
-                            <button class="view-all-btn">View All (8 Students)</button>
+                            <button class="view-all-btn">View All (12 Students)</button>
                         </div>
                     </div>
                 </div>
@@ -1152,14 +828,14 @@
 
                 <div class="testimonial-card">
                     <i class="fas fa-quote-left"></i>
-                    <p class="testimonial-text">"I joined for NEET preparation and got selected thanks to the personalized attention and regular mock tests. Grateful to all my teachers!"</p>
+                    <p class="testimonial-text">"I joined for CUET preparation and got selected in my dream university thanks to the personalized attention and regular mock tests. Grateful to all my teachers!"</p>
                     <div class="testimonial-author">
                         <div class="author-icon">
                             <i class="fas fa-user"></i>
                         </div>
                         <div class="author-info">
                             <h5>Priya Patel</h5>
-                            <p>NEET AIR 1524</p>
+                            <p>CUET Rank 1524</p>
                         </div>
                     </div>
                 </div>
@@ -1173,7 +849,7 @@
                         </div>
                         <div class="author-info">
                             <h5>Amit Verma</h5>
-                            <p>JEE AIR 3241</p>
+                            <p>PET Rank 3241</p>
                         </div>
                     </div>
                 </div>
@@ -1210,19 +886,20 @@
             
             <div class="footer-section">
                 <h4>Contact Info</h4>
-                <p><i class="fas fa-map-marker-alt"></i> Backside Holy Cross School, Gandhinagar Ambikapur</p>
+                <p><i class="fas fa-map-marker-alt"></i> Back Gate of Holy Cross College, Banaras Road, Gandhinagar, Ambikapur</p>
                 <p><i class="fas fa-phone"></i> 9669608490 | 9399248499</p>
-                <p><i class="fas fa-envelope"></i> sciencevisionacademy@gmail.com</p>
+                <p><i class="fas fa-phone"></i> Faculty: 91654 25161</p>
+                <p><i class="fasfa-envelope"></i> sciencevisionacademy@gmail.com</p>
                 <div class="social-links">
                     <a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank"><i class="fab fa-youtube"></i></a>
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="facebook-link" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="instagram-link" target="_blank"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
         </div>
         
         <div class="footer-bottom">
-            <p>&copy; 2026 Science Vision Academy. All rights reserved. | Offline Classes in Ambikapur</p>
+            <p>&copy; 2026 Science Vision Academy. All rights reserved. | Offline Classes in Ambikapur, and classes starting soon in Udaipur.</p>
             <p class="contact-highlight">Admissions Open: Call 9669608490</p>
         </div>
     </footer>
@@ -1232,15 +909,11 @@
     <!-- Year Tabs JavaScript -->
     <script>
         function showYear(year) {
-            // Hide all year grids
             document.getElementById('year2025').style.display = 'none';
             document.getElementById('year2024').style.display = 'none';
             document.getElementById('year2023').style.display = 'none';
-            
-            // Show selected year
             document.getElementById('year' + year).style.display = 'grid';
             
-            // Update active tab
             const tabs = document.querySelectorAll('.year-btn');
             tabs.forEach(tab => {
                 if (tab.textContent === year) {

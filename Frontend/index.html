@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Vision Academy - Best Coaching in Ambikapur</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ===== NEW HOMEPAGE SECTION STYLES ===== */
+        
+        /* Notification Bar / Slider */
+        .notification-bar {
+            background: #ff6b35;
+            color: white;
+            padding: 0.8rem 5%;
+            text-align: center;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        
+        .notification-content {
+            display: inline-block;
+            animation: scrollText 20s linear infinite;
+        }
+        
+        .notification-content i {
+            margin-right: 1rem;
+        }
+        
+        .notification-content span {
+            margin: 0 2rem;
+        }
+        
+        @keyframes scrollText {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        @media (max-width: 768px) {
+            .notification-bar {
+                white-space: normal;
+                padding: 0.8rem 1rem;
+            }
+            .notification-content {
+                animation: none;
+                white-space: normal;
+            }
+        }
+        
+        /* Recent Updates Section */
+        .recent-updates {
+            padding: 4rem 5%;
+            background: #f7f9fc;
+        }
+        
+        .updates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto 0;
+        }
+        
+        .update-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .update-card h4 {
+            color: #0a2463;
+            margin-bottom: 0.5rem;
+        }
+        
+        .update-date {
+            color: #ff6b35;
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        /* Study Resources Section */
+        .study-resources {
+            padding: 4rem 5%;
+            background: white;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto 0;
+        }
+        
+        .resource-card {
+            background: #f7f9fc;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255,107,53,0.2);
+        }
+        
+        .resource-card i {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+        
+        .resource-card h4 {
+            color: #0a2463;
+            margin-bottom: 0.5rem;
+        }
+        
+        .resource-card .btn-download {
+            display: inline-block;
+            margin-top: 1rem;
+            background: #ff6b35;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        /* Student Reviews Section */
+        .student-reviews {
+            padding: 4rem 5%;
+            background: #f7f9fc;
+        }
+        
+        .reviews-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .reviews-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .review-card {
+            min-width: 100%;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .review-card i.fa-quote-left {
+            font-size: 2rem;
+            color: #ff6b35;
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+        
+        .review-text {
+            font-style: italic;
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .review-author {
+            font-weight: 700;
+            color: #0a2463;
+        }
+        
+        .review-course {
+            color: #ff6b35;
+            font-size: 0.9rem;
+        }
+        
+        .review-dots {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #eef2f6;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+        
+        .dot.active {
+            background: #ff6b35;
+        }
+        
+        /* Counsellor Section */
+        .counsellor-section {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #0a2463, #1a3a8c);
+            color: white;
+        }
+        
+        .counsellor-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: center;
+        }
+        
+        .counsellor-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .counsellor-info p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .counsellor-timings {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        
+        .counsellor-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-call {
+            background: #ff6b35;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .counsellor-image {
+            text-align: center;
+        }
+        
+        .counsellor-image i {
+            font-size: 8rem;
+            color: #ff6b35;
+            background: white;
+            padding: 2rem;
+            border-radius: 50%;
+        }
+        
+        /* Products Section */
+        .products-section {
+            padding: 4rem 5%;
+            background: white;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto 0;
+        }
+        
+        .product-card {
+            background: #f7f9fc;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            background: linear-gradient(135deg, #0a2463, #1a3a8c);
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .product-image i {
+            font-size: 4rem;
+            color: white;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .product-info h4 {
+            color: #0a2463;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            color: #ff6b35;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+        
+        .btn-buy {
+            background: #ff6b35;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        
+        /* Scholarship Section */
+        .scholarship-section {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #0a2463, #1a3a8c);
+            color: white;
+            text-align: center;
+        }
+        
+        .scholarship-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .scholarship-container h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .scholarship-container h2 span {
+            color: #ff6b35;
+        }
+        
+        .scholarship-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+        
+        .scholarship-card i {
+            font-size: 3rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-scholarship {
+            background: #ff6b35;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1.5rem;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .counsellor-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .counsellor-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER WITH NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="assets/logo.jpg" alt="Science Vision Academy Logo" onerror="this.style.display='none'">
+                <span class="academy-name">Science Vision Academy</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="pages/about.html">About</a></li>
+                <li><a href="pages/courses.html">Courses</a></li>
+                <li><a href="pages/faculty.html">Faculty</a></li>
+                <li><a href="pages/gallery.html">Gallery</a></li>
+                <li><a href="pages/results.html">Results</a></li>
+                <li><a href="pages/contact.html">Contact</a></li>
+                <li><a href="pages/student-login.html" class="login-btn">Student Login</a></li>
+            </ul>
+            
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Science Vision Academy</h1>
+                <h2>Offline Classes in Ambikapur</h2>
+                <p class="tagline">Your Journey to Excellence in Science Starts Here</p>
+                
+                <div class="cta-buttons">
+                    <a href="pages/courses.html" class="btn btn-primary">View Courses</a>
+                    <a href="pages/contact.html" class="btn btn-secondary">Contact Us</a>
+                </div>
+                
+                <div class="quick-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Back Gate of Holy Cross College, Banaras Road, Gandhinagar, Ambikapur</p>
+                    <p><i class="fas fa-phone"></i> 9669608490 | 9399248499 | 91654 25161 (Faculty)</p>
+                    <a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank" class="youtube-link">
+                        <i class="fab fa-youtube"></i> Subscribe to our YouTube Channel
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTIFICATION BAR / SLIDER -->
+        <div class="notification-bar">
+            <div class="notification-content">
+                <i class="fas fa-bullhorn"></i>
+                <span>📢 Soon we are going to start the Summer Crash Course of 45 days!</span>
+                <i class="fas fa-bell"></i>
+                <span>🎓 New batches starting for Class 6-10 and Competitive Exams</span>
+                <i class="fas fa-star"></i>
+                <span>💰 Scholarship Exam - Register Now! Call 9669608490</span>
+            </div>
+        </div>
+
+        <!-- FEATURES SECTION -->
+        <section class="features">
+            <h2>Why Choose Science Vision Academy?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Expert Faculty</h3>
+                    <p>Experienced teachers dedicated to your success</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <i class="fas fa-clock"></i>
+                    <h3>Regular Timetable</h3>
+                    <p>Structured schedule for effective learning</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Test Series</h3>
+                    <p>Regular tests with detailed performance reports</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Study Material</h3>
+                    <p>Comprehensive notes and practice papers</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-comments"></i>
+                    <h3>Doubt Section</h3>
+                    <p>Clear your doubts anytime</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-rupee-sign"></i>
+                    <h3>Easy Fee Payment</h3>
+                    <p>Online payment for selected courses</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECENT UPDATES SECTION -->
+        <section class="recent-updates">
+            <h2 class="section-title" style="text-align: center;">Recent <span style="color: #ff6b35;">Updates</span></h2>
+            <div class="updates-grid">
+                <div class="update-card">
+                    <div class="update-date"><i class="far fa-calendar-alt"></i> March 25, 2026</div>
+                    <h4>Summer Crash Course - 45 Days</h4>
+                    <p>Starting from April 15, 2026. Special intensive course for Class 10 and 12 students. Limited seats available!</p>
+                </div>
+                <div class="update-card">
+                    <div class="update-date"><i class="far fa-calendar-alt"></i> March 20, 2026</div>
+                    <h4>New Batches for Class 6-10</h4>
+                    <p>New batches starting from April 1, 2026. Morning and evening slots available. Register now!</p>
+                </div>
+                <div class="update-card">
+                    <div class="update-date"><i class="far fa-calendar-alt"></i> March 15, 2026</div>
+                    <h4>CUET Preparation Special Batch</h4>
+                    <p>Special batch for CUET 2026 aspirants starting soon. Limited seats, enroll today!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDY RESOURCES SECTION -->
+        <section class="study-resources">
+            <h2 class="section-title" style="text-align: center;">Study <span style="color: #ff6b35;">Resources</span></h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <i class="fas fa-file-pdf"></i>
+                    <h4>PDF Notes</h4>
+                    <p>Chapter-wise notes for all subjects</p>
+                    <a href="#" class="btn-download">Download Free</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-tasks"></i>
+                    <h4>Question Papers</h4>
+                    <p>Previous year papers & practice sets</p>
+                    <a href="#" class="btn-download">Download Free</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-video"></i>
+                    <h4>Video Lectures</h4>
+                    <p>Recorded classes and concept videos</p>
+                    <a href="#" class="btn-download">Watch Now</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-download"></i>
+                    <h4>Formula Sheets</h4>
+                    <p>Quick revision formulas for all subjects</p>
+                    <a href="#" class="btn-download">Download Free</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDENT REVIEWS SECTION -->
+        <section class="student-reviews">
+            <h2 class="section-title" style="text-align: center;">What Our <span style="color: #ff6b35;">Students Say</span></h2>
+            <div class="reviews-slider">
+                <div class="reviews-container" id="reviewsContainer">
+                    <div class="review-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p class="review-text">"The faculty at Science Vision Academy is exceptional! The doubt clearing sessions helped me a lot. I scored 95% in my board exams!"</p>
+                        <div class="review-author">Rahul Sharma</div>
+                        <div class="review-course">12th Science (PCM) - 95.8%</div>
+                    </div>
+                    <div class="review-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p class="review-text">"Best coaching in Ambikapur! The study material and test series are top-notch. Got selected in my dream university through CUET."</p>
+                        <div class="review-author">Priya Patel</div>
+                        <div class="review-course">CUET Rank 1524</div>
+                    </div>
+                    <div class="review-card">
+                        <i class="fas fa-quote-left"></i>
+                        <p class="review-text">"Small batch sizes ensure personal attention. Teachers are always available for doubts. Highly recommended!"</p>
+                        <div class="review-author">Amit Verma</div>
+                        <div class="review-course">PET Rank 3241</div>
+                    </div>
+                </div>
+                <div class="review-dots" id="reviewDots"></div>
+            </div>
+        </section>
+
+        <!-- COUNSELLOR SECTION -->
+        <section class="counsellor-section">
+            <div class="counsellor-container">
+                <div class="counsellor-info">
+                    <h3>Need Career Guidance?</h3>
+                    <p>If you are in any dilemma or need help with your career choices, our counsellor is here to guide you.</p>
+                    <div class="counsellor-timings">
+                        <i class="fas fa-clock"></i> Available: Monday to Saturday, 10:00 AM - 6:00 PM
+                    </div>
+                    <div class="counsellor-buttons">
+                        <a href="https://wa.me/919669608490" target="_blank" class="btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                        <a href="tel:9669608490" class="btn-call">
+                            <i class="fas fa-phone"></i> Call Now
+                        </a>
+                    </div>
+                </div>
+                <div class="counsellor-image">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section class="products-section">
+            <h2 class="section-title" style="text-align: center;">Our <span style="color: #ff6b35;">Products</span></h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Printed Notes - Physics</h4>
+                        <p>Complete chapter-wise notes with solved examples</p>
+                        <div class="product-price">₹299</div>
+                        <a href="#" class="btn-buy">Buy Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Practice Papers Set</h4>
+                        <p>10 solved + 10 unsolved practice papers</p>
+                        <div class="product-price">₹199</div>
+                        <a href="#" class="btn-buy">Buy Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Soft Copy - Complete Bundle</h4>
+                        <p>All subjects PDF notes + question papers (Digital)</p>
+                        <div class="product-price">₹999</div>
+                        <a href="#" class="btn-buy">Buy Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Formula Booklet</h4>
+                        <p>Quick revision formula booklet for PCM</p>
+                        <div class="product-price">₹99</div>
+                        <a href="#" class="btn-buy">Buy Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCHOLARSHIP SECTION -->
+        <section class="scholarship-section">
+            <div class="scholarship-container">
+                <h2>Get <span>Scholarship</span> & Reduce Your Fees!</h2>
+                <p>Appear for our scholarship exam and get up to 50% fee waiver based on your performance.</p>
+                <div class="scholarship-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Scholarship Exam 2026</h3>
+                    <p>Eligibility: Class 6 to 12 students | Exam Date: April 20, 2026</p>
+                    <p>Based on your performance, your fees will be reduced accordingly!</p>
+                    <a href="pages/contact.html" class="btn-scholarship">Register for Scholarship</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK CONTACT SECTION -->
+        <section class="quick-contact">
+            <div class="contact-banner">
+                <h3>Admissions Open for 2026-27</h3>
+                <p>Call now: <strong>9669608490</strong> | <strong>9399248499</strong></p>
+                <a href="pages/contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER - UPDATED -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="assets/logo.jpg" alt="Science Vision Academy" class="footer-logo">
+                <h4>Science Vision Academy</h4>
+                <p>Excellence in Science Education</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="pages/about.html">About Us</a></li>
+                    <li><a href="pages/courses.html">Courses</a></li>
+                    <li><a href="pages/faculty.html">Faculty</a></li>
+                    <li><a href="pages/gallery.html">Gallery</a></li>
+                    <li><a href="pages/results.html">Results</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Back Gate of Holy Cross College, Banaras Road, Gandhinagar, Ambikapur</p>
+                <p><i class="fas fa-phone"></i> 9669608490 | 9399248499</p>
+                <p><i class="fas fa-phone"></i> Faculty: 91654 25161</p>
+                <p><i class="fas fa-envelope"></i> sciencevisionacademy@gmail.com</p>
+                <div class="social-links">
+                    <a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="facebook-link" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="instagram-link" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Science Vision Academy. All rights reserved. | Offline Classes in Ambikapur, and classes starting soon in Udaipur.</p>
+            <p class="contact-highlight">Admissions Open: Call 9669608490</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Reviews Slider
+        const reviewsContainer = document.getElementById('reviewsContainer');
+        const reviewDots = document.getElementById('reviewDots');
+        const reviews = document.querySelectorAll('.review-card');
+        let currentReview = 0;
+        
+        if (reviewsContainer && reviews.length > 0) {
+            // Create dots
+            for (let i = 0; i < reviews.length; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === 0) dot.classList.add('active');
+                dot.onclick = () => goToReview(i);
+                reviewDots.appendChild(dot);
+            }
+            
+            function goToReview(index) {
+                currentReview = index;
+                reviewsContainer.style.transform = `translateX(-${currentReview * 100}%)`;
+                document.querySelectorAll('.dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i === currentReview);
+                });
+            }
+            
+            function nextReview() {
+                currentReview = (currentReview + 1) % reviews.length;
+                goToReview(currentReview);
+            }
+            
+            setInterval(nextReview, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Science Vision Academy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #0a2463 0%, #1a3a8c 100%);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .orange-accent {
+            width: 80px;
+            height: 4px;
+            background: #ff6b35;
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+        
+        /* Contact Info Cards */
+        .contact-info-section {
+            padding: 4rem 5% 2rem;
+            background: #f7f9fc;
+        }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .info-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b35;
+        }
+        .info-card i {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 1.5rem;
+        }
+        .info-card h3 {
+            color: #0a2463;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        .info-card p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        .info-card .phone-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0a2463;
+        }
+        
+        /* Contact Main */
+        .contact-main {
+            padding: 3rem 5% 5rem;
+            background: #f7f9fc;
+        }
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .form-container h2 {
+            color: #0a2463;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            color: #0a2463;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #eef2f6;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .submit-btn {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+        .submit-btn:hover {
+            background: #e54e2a;
+        }
+        
+        /* Business Hours */
+        .hours-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .hours-section h3 {
+            color: #0a2463;
+            margin-bottom: 1.5rem;
+        }
+        .batch-slots {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #fff8f5;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+        }
+        .batch-slots h4 {
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Map Styles */
+        .map-container {
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+        .map-embed {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .map-embed iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 4rem 5%;
+            background: white;
+        }
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+        .faq-item {
+            background: #f7f9fc;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b35;
+        }
+        .faq-item h4 {
+            color: #0a2463;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .info-cards, .contact-container, .faq-grid, .form-row {
+                grid-template-columns: 1fr;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../assets/logo.jpg" alt="Science Vision Academy Logo">
+                <span class="academy-name">Science Vision Academy</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="faculty.html">Faculty</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="student-login.html" class="login-btn">Student Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <h1>Contact Us</h1>
+            <div class="orange-accent"></div>
+            <p>Get in touch with Science Vision Academy</p>
+        </section>
+
+        <section class="contact-info-section">
+            <div class="info-cards">
+                <div class="info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Visit Us</h3>
+                    <p>Back Gate of Holy Cross College,<br>Banaras Road, Gandhinagar, Ambikapur<br>Chhattisgarh - 497001</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Call Us</h3>
+                    <p class="phone-number">9669608490</p>
+                    <p class="phone-number">9399248499</p>
+                    <p class="phone-number">9165425161 (Faculty)</p>
+                    <p style="font-size: 0.9rem;">(7:00 AM - 9:00 PM, All Days)</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Us</h3>
+                    <p>sciencevisionacademy<br>@gmail.com</p>
+                </div>
+                <div class="info-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p class="phone-number">9669608490</p>
+                    <p>Quick replies on WhatsApp</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-main">
+            <div class="contact-container">
+                <div class="form-container">
+                    <h2>Send Enquiry</h2>
+                    <p>Fill the form and we'll get back to you within 24 hours</p>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name *</label>
+                                <input type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Course *</label>
+                            <select required>
+                                <option value="">-- Select Course --</option>
+                                <option value="class6">Class 6</option>
+                                <option value="class7">Class 7</option>
+                                <option value="class8">Class 8</option>
+                                <option value="class9">Class 9</option>
+                                <option value="class10">Class 10</option>
+                                <option value="class11">11th Science</option>
+                                <option value="class12">12th Science</option>
+                                <option value="cuet">CUET (UG)</option>
+                                <option value="nursing">Pre-Nursing</option>
+                                <option value="pat">PAT</option>
+                                <option value="pet">PET</option>
+                                <option value="ppt">PPT</option>
+                                <option value="ppht">PPHT</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message *</label>
+                            <textarea rows="5" required placeholder="Your message or query..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Enquiry
+                        </button>
+                    </form>
+                </div>
+                
+                <div>
+                    <div class="map-container">
+    <h3><i class="fas fa-map-pin" style="color: #ff6b35;"></i> Find Us</h3>
+    <div class="map-embed">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.2765621914126!2d83.1153930747144!3d22.30524799999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3981f3e1ac7c9b35%3A0x2a3d5b8c4e9f6a1d!2sScience%20Vision%20Academy!5e0!3m2!1sen!2sin!4v1711357823456!5m2!1sen!2sin" 
+            width="100%" 
+            height="350" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+</div>
+                    
+                    <!-- Business Hours Section -->
+                    <div class="hours-section">
+                        <h3><i class="far fa-clock" style="color: #ff6b35;"></i> Business Hours</h3>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <span style="font-weight: 600;">Monday - Sunday</span>
+                            <span style="color: #ff6b35;">7:00 AM - 9:00 PM</span>
+                        </div>
+                        
+                        <div class="batch-slots">
+                            <h4><i class="fas fa-clock"></i> Batch Slots</h4>
+                            <p><strong>Morning Batch:</strong> 7:00 AM - 10:00 AM</p>
+                            <p><strong>Evening Batch:</strong> 3:00 PM - 8:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <h2 class="section-title" style="text-align: center; font-size: 2.5rem; color: #0a2463;">Frequently Asked <span style="color: #ff6b35;">Questions</span></h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>What are the class timings?</h4>
+                    <p>We have morning batches (7:00 AM - 10:00 AM) and evening batches (3:00 PM - 8:30 PM). You can choose as per your convenience.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Is there a demo class available?</h4>
+                    <p>Yes, we offer one free demo class. Contact us to schedule your demo session.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What is the fee structure?</h4>
+                    <p>Please contact us directly for detailed fee structure. We offer affordable fees with installment options.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do you provide study material?</h4>
+                    <p>Yes, comprehensive study material and practice papers are provided to all students.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="../assets/logo.jpg" alt="Science Vision Academy" class="footer-logo">
+                <h4>Science Vision Academy</h4>
+                <p>Excellence in Science Education</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="faculty.html">Faculty</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="results.html">Results</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Back Gate of Holy Cross College, Banaras Road, Gandhinagar, Ambikapur</p>
+                <p><i class="fas fa-phone"></i> 9669608490 | 9399248499</p>
+                <p><i class="fas fa-phone"></i> Faculty: 91654 25161</p>
+                <p><i class="fas fa-envelope"></i> sciencevisionacademy@gmail.com</p>
+                <div class="social-links">
+                    <a href="https://www.youtube.com/@sciencevisionacademy7202" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="facebook-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="instagram-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Science Vision Academy. All rights reserved. | Offline Classes in Ambikapur, and classes starting soon in Udaipur.</p>
+            <p class="contact-highlight">Admissions Open: Call 9669608490</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
